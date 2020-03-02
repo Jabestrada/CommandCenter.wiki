@@ -9,24 +9,24 @@ Walkthrough #1: In this walkthrough, we're going to build a command configuratio
 
 Step 1: Create XML file "PackageApp.config" with the following initial contents:
 
-<?xml version="1.0" encoding="utf-8" ?>
-<commandCenter>
-   <commands>
-   </commands>
-</commandCenter>
+`<?xml version="1.0" encoding="utf-8" ?>`
+`<commandCenter>`
+   `<commands>`
+   `</commands>`
+`</commandCenter>`
 
 Step 2: Within the <commands> node in PackageApp.config, add the following entry to represent the svn update command:
 
-<?xml version="1.0" encoding="utf-8" ?>
-<commandCenter>
-   <commands>
-    <command>
-          <typeName>CommandCenter.Commands, CommandCenter.Commands.Svn.SvnUpdateCommand</typeName>
-          <shortDescription>Update staging folder with latest source code versions</shortDescription>
-          <ctorArgs>
-           <ctorArg name='svnExe' value='C:\Program Files\TortoiseSVN\bin\svn.exe' />
-            <ctorArg name='directoryToUpdate' value='C:\FullLocalPathToRepo' />
-          </ctorArgs>
-        </command>
-    </commands>
-</commandCenter>
+`<?xml version="1.0" encoding="utf-8" ?>`
+`<commandCenter>`
+   `<commands>`
+    `<command>`
+          `<typeName>CommandCenter.Commands, CommandCenter.Commands.Svn.SvnUpdateCommand</typeName>`
+          `<shortDescription>Update staging folder with latest source code versions</shortDescription>`
+          `<ctorArgs>`
+           `<ctorArg name='svnExe' value='C:\Program Files\TortoiseSVN\bin\svn.exe' />`
+            `<ctorArg name='directoryToUpdate' value='C:\FullLocalPathToRepo' />`
+          `</ctorArgs>`
+        `</command>`
+    `</commands>`
+`</commandCenter>`
