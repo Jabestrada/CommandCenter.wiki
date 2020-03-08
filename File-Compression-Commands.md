@@ -1,7 +1,7 @@
 ### Zip7CompressCommand
 Compresses files and folders using `7z.exe`. Command will fail if target file exists.
 
-*Undo Behavior*: Deletes zipped file<br/>
+*Undo Behavior*: Will zipped file<br/>
 
 *Configuration TypeName*:<br/>a
 **CommandCenter.Commands, CommandCenter.Commands.FileZip.Zip7CompressCommand**
