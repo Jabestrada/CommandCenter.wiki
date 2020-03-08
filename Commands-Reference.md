@@ -6,17 +6,15 @@ This page contains a list of the available out-of-the-box commands in this repo,
 ### FileCopyCommand
 Copies a source file to a target directory. Command will fail target file already exists.
 
-Configuration TypeName: 
-
-**CommandCenter.Commands, CommandCenter.Commands.FileSystem.FileCopyCommand**
+*Configuration TypeName*: <br/>**CommandCenter.Commands, CommandCenter.Commands.FileSystem.FileCopyCommand**
 
 
-ctorArgs:
-1. source: full path of source file to be copied
-2. target: destination directory to which source file will be copied
-3. backupDir: backup directory to be used internally by the command
+*ctorArgs*:<br/>
+1. source: full path of source file to be copied<br/>
+2. target: destination directory to which source file will be copied<br/>
+3. backupDir: backup directory to be used internally by the command<br/>
 
-Sample Config Entry:
+*Sample Config Entry*<br/>
 
     <command>
       <typeName>CommandCenter.Commands, CommandCenter.Commands.FileSystem.FileCopyCommand</typeName>
@@ -32,15 +30,13 @@ Sample Config Entry:
 ### FileDeleteCommand
 Deletes a file.  Command will succeed even if source file does not exist.
 
-Configuration TypeName: 
+*Configuration TypeName*: <br/>**CommandCenter.Commands, CommandCenter.Commands.FileSystem.FileDeleteCommand**
 
-**CommandCenter.Commands, CommandCenter.Commands.FileSystem.FileDeleteCommand**
+*ctorArgs*:<br/>
+1. file: source file to delete<br/>
+2. backupDir: backup directory to be used internally by the command<br/>
 
-ctorArgs:
-1. file: source file to delete
-2. backupDir: backup directory to be used internally by the command
-
-Sample Config Entry:
+*Sample Config Entry*<br/>
 
     <command>
       <typeName>CommandCenter.Commands, CommandCenter.Commands.FileSystem.FileDeleteCommand</typeName>
@@ -55,15 +51,14 @@ Sample Config Entry:
 ### DirectoryDeleteCommand
 Deletes a directory and its contents (files and sub-directories) recursively.  Command will succeed even if source directory does not exist.
 
-Configuration TypeName: 
-
+*Configuration TypeName*: <br/>
 **CommandCenter.Commands, CommandCenter.Commands.FileSystem.DirectoryDeleteCommand**
 
-ctorArgs:
-1. dirToDelete: directory to delete
-2. backupDir: backup directory to be used internally by the command
+*ctorArgs*:<br/>
+1. dirToDelete: directory to delete<br/>
+2. backupDir: backup directory to be used internally by the command<br/>
 
-Sample Config Entry:
+*Sample Config Entry*<br/>
 
     <command>
       <typeName>CommandCenter.Commands, CommandCenter.Commands.FileSystem.DirectoryDeleteCommand</typeName>
@@ -78,15 +73,14 @@ Sample Config Entry:
 ### DirectoryDeleteContentsOnlyCommand
 Deletes a directory's contents (files and sub-directories) recursively, leaving the directory itself intact.
 
-Configuration TypeName: 
-
+*Configuration TypeName*:<br/>
 **CommandCenter.Commands, CommandCenter.Commands.FileSystem.DirectoryDeleteContentsOnlyCommand**
 
-ctorArgs:
-1. dirToDelete: directory to delete contents for
-2. backupDir: backup directory to be used internally by the command
+*ctorArgs*:<br/>
+1. dirToDelete: directory to delete contents for<br/>
+2. backupDir: backup directory to be used internally by the command<br/>
 
-Sample Config Entry:
+*Sample Config Entry*<br/>
 
     <command>
       <typeName>CommandCenter.Commands, CommandCenter.Commands.FileSystem.DirectoryDeleteContentsOnlyCommand</typeName>
@@ -100,15 +94,14 @@ Sample Config Entry:
 ### DirectoryCopyContentsCommand
 Copies a directory's contents (files and sub-directories) recursively to a target directory. Command will fail if any of the target files or folders already exist.
 
-Configuration TypeName: 
-
+*Configuration TypeName*:<br/>
 **CommandCenter.Commands, CommandCenter.Commands.FileSystem.DirectoryCopyContentsCommand**
 
-ctorArgs:
-1. sourceDirectory: directory to copy contents from
-2. targetDirectory: directory to copy contents to
+*ctorArgs*:<br/>
+1. sourceDirectory: directory to copy contents from<br/>
+2. targetDirectory: directory to copy contents to</br>
 
-Sample Config Entry:
+*Sample Config Entry*<br/>
 
     <command>
       <typeName>CommandCenter.Commands, CommandCenter.Commands.FileSystem.DirectoryCopyContentsCommand</typeName>
@@ -116,5 +109,32 @@ Sample Config Entry:
       <ctorArgs>
         <ctorArg name='sourceDirectory' value='C:\MyStagingDirectory\App1' />
         <ctorArg name='targetDirectory' value='C:\MyLiveDirectory\App1' />
+      </ctorArgs>
+    </command>
+
+### MultiFileRenameWithPatternCommand
+Renames one or more files using a naming pattern
+
+*Configuration TypeName*:<br/>
+**CommandCenter.Commands, CommandCenter.Commands.FileSystem.MultiFileRenameWithPatternCommand**
+
+*ctorArgs*:<br/>
+1. pattern: naming pattern to use during the rename. The following tokens are supported:
+* [n] - filename without the extension
+* [e] - filename extension including the dot
+* [d:*format*] - date pattern where *format* is the same set of format strings supported by .NET Framework's DateTime.ToString(*format*)
+<br/>
+2. sourceFile: source file to rename; more than one source file can be specified by adding as many sourceFile entries as required as long as the name attribute values are unique per standard XML rules.<br/><br/>
+
+
+*Sample Config Entry*<br/>
+
+    <command>
+      <typeName>CommandCenter.Commands, CommandCenter.Commands.FileSystem.MultiFileRenameWithPatternCommand</typeName>
+      <shortDescription>Rename log files</shortDescription>
+      <ctorArgs>
+        <ctorArg name='pattern' value='prod-logs-[n]-[d:yyyyMMdd]-[d:hhmm][e]' />
+        <ctorArg name='sourceFile1' value='C:\Logs\App1\info.log' />
+        <ctorArg name='sourceFile2' value='C:\Logs\App2\info.log' />
       </ctorArgs>
     </command>
