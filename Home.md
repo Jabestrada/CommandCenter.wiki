@@ -1,1 +1,1 @@
-TBD
+[Commands Reference](https://github.com/Jabestrada/CommandCenter/wiki/Commands-Reference)
