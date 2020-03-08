@@ -10,4 +10,4 @@ The following are the available out-of-the-box commands in this repo, listed by 
 
 [Git Commands](https://github.com/Jabestrada/CommandCenter/wiki/Git-related-Commands)
 
-[User Interaction](https://github.com/Jabestrada/CommandCenter/wiki/User-Interaction-Commands)
+[User Interaction Commands](https://github.com/Jabestrada/CommandCenter/wiki/User-Interaction-Commands)
