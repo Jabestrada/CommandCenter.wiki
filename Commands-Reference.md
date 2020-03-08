@@ -10,4 +10,6 @@ The following are the available out-of-the-box commands listed by category.
 
 [Git Commands](https://github.com/Jabestrada/CommandCenter/wiki/Git-related-Commands)
 
+[File Compression Commands](https://github.com/Jabestrada/CommandCenter/wiki/File-Compression-Commands)
+
 [User Interaction Commands](https://github.com/Jabestrada/CommandCenter/wiki/User-Interaction-Commands)
