@@ -1,6 +1,3 @@
-## File System Commands
-
-
 ### FileCopyCommand
 Copies a source file to a target directory. Command will fail if target file already exists.
 
