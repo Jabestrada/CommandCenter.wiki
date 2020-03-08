@@ -1,4 +1,4 @@
-The following are the available out-of-the-box commands in this repo, listed by category.
+The following are the available out-of-the-box commands listed by category.
 
 [File System Commands](https://github.com/Jabestrada/CommandCenter/wiki/File-System-Commands)
 
