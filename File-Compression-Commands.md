@@ -3,7 +3,7 @@ Compresses files and folders using `7z.exe`. Command will fail if target file ex
 
 *Undo Behavior*: Will delete zipped file<br/>
 
-*Configuration TypeName*:<br/>a
+*Configuration TypeName*:<br/>
 **CommandCenter.Commands, CommandCenter.Commands.FileZip.Zip7CompressCommand**
 
 *ctorArgs*:<br/>
