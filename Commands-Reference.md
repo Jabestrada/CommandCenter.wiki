@@ -6,7 +6,9 @@ This page contains a list of the available out-of-the-box commands in this repo,
 ### FileCopyCommand
 Copies a source file to a target directory. Command will fail target file already exists.
 
-Configuration TypeName: **CommandCenter.Commands, CommandCenter.Commands.FileSystem.FileCopyCommand**
+Configuration TypeName: 
+
+**CommandCenter.Commands, CommandCenter.Commands.FileSystem.FileCopyCommand**
 
 
 ctorArgs:
@@ -30,7 +32,9 @@ Sample Config Entry:
 ### FileDeleteCommand
 Deletes a file.  Command will succeed even if source file does not exist.
 
-Configuration TypeName: **CommandCenter.Commands, CommandCenter.Commands.FileSystem.FileDeleteCommand**
+Configuration TypeName: 
+
+**CommandCenter.Commands, CommandCenter.Commands.FileSystem.FileDeleteCommand**
 
 ctorArgs:
 1. file: source file to delete
@@ -51,7 +55,9 @@ Sample Config Entry:
 ### DirectoryDeleteCommand
 Deletes a directory and its contents (files and sub-directories) recursively.  Command will succeed even if source directory does not exist.
 
-Configuration TypeName: **CommandCenter.Commands, CommandCenter.Commands.FileSystem.DirectoryDeleteCommand**
+Configuration TypeName: 
+
+**CommandCenter.Commands, CommandCenter.Commands.FileSystem.DirectoryDeleteCommand**
 
 ctorArgs:
 1. dirToDelete: directory to delete
@@ -72,7 +78,9 @@ Sample Config Entry:
 ### DirectoryDeleteContentsOnlyCommand
 Deletes a directory's contents (files and sub-directories) recursively, leaving the directory itself intact.
 
-Configuration TypeName: **CommandCenter.Commands, CommandCenter.Commands.FileSystem.DirectoryDeleteContentsOnlyCommand**
+Configuration TypeName: 
+
+**CommandCenter.Commands, CommandCenter.Commands.FileSystem.DirectoryDeleteContentsOnlyCommand**
 
 ctorArgs:
 1. dirToDelete: directory to delete contents for
@@ -92,7 +100,9 @@ Sample Config Entry:
 ### DirectoryCopyContentsCommand
 Copies a directory's contents (files and sub-directories) recursively to a target directory. Command will fail if any of the target files or folders already exist.
 
-Configuration TypeName: **CommandCenter.Commands, CommandCenter.Commands.FileSystem.DirectoryCopyContentsCommand**
+Configuration TypeName: 
+
+**CommandCenter.Commands, CommandCenter.Commands.FileSystem.DirectoryCopyContentsCommand**
 
 ctorArgs:
 1. sourceDirectory: directory to copy contents from
