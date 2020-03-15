@@ -1,1 +1,9 @@
-[Commands Reference](https://github.com/Jabestrada/CommandCenter/wiki/Commands-Reference)
+Welcome to the CommandCenter wiki!
+
+Make sure you've read the repo's [homepage](https://github.com/Jabestrada/CommandCenter/) to have an idea of what this is all about.
+
+Next is to get your feet wet by reading [Getting Started](https://github.com/Jabestrada/CommandCenter/wiki/Getting-Started)  and following along the [walkthrough](https://github.com/Jabestrada/CommandCenter/blob/master/Documentation/Walkthrough.pdf).
+
+After having a feel of how things work, you might want to start using the commands that are available out-of-the-box by reading through the [Commands Reference](https://github.com/Jabestrada/CommandCenter/wiki/Commands-Reference).
+
+If you need a custom command that isn't available OOB, you can create your own Command (content in-progresss).
