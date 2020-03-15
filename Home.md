@@ -6,4 +6,4 @@ Next is to get your feet wet by reading [Getting Started](https://github.com/Jab
 
 After having a feel of how things work, you might want to start using the commands that are available out-of-the-box by reading through the [Commands Reference](https://github.com/Jabestrada/CommandCenter/wiki/Commands-Reference).
 
-If you need a command that isn't available OOB, you can write your own Command (content in-progresss).
+If you need a command that isn't available OOB, you can write your own Command (content in-progress).
