@@ -4,11 +4,11 @@ The following are the available out-of-the-box commands listed by category.
 
 [File Compression Commands](https://github.com/Jabestrada/CommandCenter/wiki/File-Compression-Commands)
 
-[IIS Commands](https://github.com/Jabestrada/CommandCenter/wiki/IIS-related-Commands)
+[IIS Commands](https://github.com/Jabestrada/CommandCenter/wiki/IIS-Commands)
 
-[MSBuild Commands](https://github.com/Jabestrada/CommandCenter/wiki/MSBuild-related-Commands)
+[MSBuild Commands](https://github.com/Jabestrada/CommandCenter/wiki/MSBuild-Commands)
 
-[SVN Commands](https://github.com/Jabestrada/CommandCenter/wiki/SVN-related-Commands)
+[SVN Commands](https://github.com/Jabestrada/CommandCenter/wiki/SVN-Commands)
 
 [Git Commands](https://github.com/Jabestrada/CommandCenter/wiki/Git-Commands)
 
