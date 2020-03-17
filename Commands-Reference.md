@@ -10,7 +10,7 @@ The following are the available out-of-the-box commands listed by category.
 
 [SVN Commands](https://github.com/Jabestrada/CommandCenter/wiki/SVN-related-Commands)
 
-[Git Commands](https://github.com/Jabestrada/CommandCenter/wiki/Git-related-Commands)
+[Git Commands](https://github.com/Jabestrada/CommandCenter/wiki/Git-Commands)
 
 [User Interaction Commands](https://github.com/Jabestrada/CommandCenter/wiki/User-Interaction-Commands)
 
