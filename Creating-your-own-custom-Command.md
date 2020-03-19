@@ -1,3 +1,5 @@
+Before you attempt to write your own Command implementation, make sure you've read the [walkthrough](https://github.com/Jabestrada/CommandCenter/blob/master/Documentation/Walkthrough.pdf), and have skimmed through the [Commands Reference](https://github.com/Jabestrada/CommandCenter/wiki/Commands-Reference).
+
 # BaseCommand Basics
 If you need to create your own custom command, inheriting from **CommandCenter.Infrastructure.BaseCommand** (located in CommandCenter.Infrastructure assembly) is the direct option. Its intuitive interface needs minimal explanation:
 * **void Do()** - should contain the logic of what the command is supposed to accomplish.
