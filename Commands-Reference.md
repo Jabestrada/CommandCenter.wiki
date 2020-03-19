@@ -1,3 +1,5 @@
+To fully understand how to use the commands, make sure that you have read the the [walkthrough](https://github.com/Jabestrada/CommandCenter/blob/master/Documentation/Walkthrough.pdf) which gives a general idea of how configuration files are structured.
+
 The following are the available out-of-the-box commands listed by category.
 
 [File System Commands](https://github.com/Jabestrada/CommandCenter/wiki/File-System-Commands)
