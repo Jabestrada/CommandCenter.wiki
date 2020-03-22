@@ -76,16 +76,18 @@ Deletes a directory and its contents (files and sub-directories) recursively.  C
 
 
 ### DirectoryDeleteContentsOnlyCommand
-Deletes a directory's contents (files and sub-directories) recursively, leaving the directory itself intact.
+Recursively deletes the contents (files and sub-directories) of one or more directories, leaving the directories themselves intact.
 
-*Undo Behavior*: Will restore folder's deleted contents that existed prior to deletion<br/>
+*Undo Behavior*: Will restore the deleted contents that existed prior to deletion<br/>
 
 *Configuration TypeName*:<br/>
 **CommandCenter.Commands, CommandCenter.Commands.FileSystem.DirectoryDeleteContentsOnlyCommand**
 
 *ctorArgs*:<br/>
-1. dirToDelete: directory to delete contents for<br/>
-2. backupDir: backup directory to be used internally by the command<br/>
+1. backupDir: backup directory to be used internally by the command<br/>
+2. dirToDelete: directory to delete contents for<br/>
+
+One can specify multiple directories by adding as many directories to delete, as shown below:
 
 *Sample Config Entry*<br/>
 
@@ -93,8 +95,9 @@ Deletes a directory's contents (files and sub-directories) recursively, leaving 
       <typeName>CommandCenter.Commands, CommandCenter.Commands.FileSystem.DirectoryDeleteContentsOnlyCommand</typeName>
       <shortDescription>Delete files from publish directory</shortDescription>
       <ctorArgs>
-        <ctorArg name='dirToDelete' value='C:\MyPublishDirectory' />
         <ctorArg name='backupDir' value='C:\MyTempFolder' />
+        <ctorArg name='dirToDelete1' value='C:\MyPublishDirectory1' />
+        <ctorArg name='dirToDelete2' value='C:\MyPublishDirectory2' />
       </ctorArgs>
     </command>
 
