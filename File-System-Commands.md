@@ -27,6 +27,7 @@ Multiple source-target file pairs can be specified in the config file, as shown 
       </ctorArgs>
     </command>
 
+Each source entry must be paired with a target entry; otherwise, the framework will raise an exception during Command construction.
 
 ### FileDeleteCommand
 Deletes a file.  Command will succeed even if source file does not exist.
