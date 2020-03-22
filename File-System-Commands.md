@@ -1,5 +1,5 @@
 ### FileCopyCommand
-Copies a source file to a target directory. Command will fail if target file already exists.
+Copies one or more source files to their respective targets. Command will fail if target file already exists.
 
 *Undo Behavior*: Will delete copied file<br/>
 
@@ -7,9 +7,11 @@ Copies a source file to a target directory. Command will fail if target file alr
 
 
 *ctorArgs*:<br/>
-1. source: full path of source file to be copied<br/>
-2. target: destination directory to which source file will be copied<br/>
-3. backupDir: backup directory to be used internally by the command<br/>
+1. backupDir: backup directory to be used internally by the command<br/>
+2. source: full path of source file to be copied<br/>
+3. target: full path to target destination file<br/>
+ 
+Multiple source-target file pairs can be specified in the config file, as shown below:
 
 *Sample Config Entry*<br/>
 
@@ -17,9 +19,11 @@ Copies a source file to a target directory. Command will fail if target file alr
       <typeName>CommandCenter.Commands, CommandCenter.Commands.FileSystem.FileCopyCommand</typeName>
       <shortDescription>Copy .configs from live apps to staging apps</shortDescription>
       <ctorArgs>
-        <ctorArg name='source' value='C:\MyLiveAppsFolder\App1\app.config' />
-        <ctorArg name='target' value='C:\MyStagingFolder\App1\app.config' />
         <ctorArg name='backupDir' value='C:\MyTempFolder' />
+        <ctorArg name='source1' value='C:\MyLiveAppsFolder\App1\app.config' />
+        <ctorArg name='target1' value='C:\MyStagingFolder\App1\app.config' />
+        <ctorArg name='source2' value='C:\MyLiveAppsFolder\Web1\web.config' />
+        <ctorArg name='target2' value='C:\MyStagingFolder\Web1\web.config' />
       </ctorArgs>
     </command>
 
