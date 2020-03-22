@@ -179,7 +179,7 @@ Renames files within one or more directories using a naming pattern. Command wil
     </command>
 
 ### OpenExplorerCommand
-Opens specified folder in Windows Explorer.
+Opens one or more specified folders in Windows Explorer.
 
 *Undo Behavior*: Not supported<br/>
 
@@ -189,12 +189,15 @@ Opens specified folder in Windows Explorer.
 *ctorArgs*:<br/>
 1. folder: folder to open in Windows Explorer<br/>
 
+One can open multiple windows by specifying as many entries as shown below:
+
 *Sample Config Entry*<br/>
 
     <command>
       <typeName>CommandCenter.Commands, CommandCenter.Commands.FileSystem.OpenExplorerCommand</typeName>
       <shortDescription>Open application directory</shortDescription>
       <ctorArgs>
-        <ctorArg name='folder' value='C:\MyApps' />
+        <ctorArg name='folder1' value='C:\MyApp1' />
+        <ctorArg name='folder2' value='C:\MyApp2' />
       </ctorArgs>
     </command>
