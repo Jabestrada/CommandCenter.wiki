@@ -25,13 +25,13 @@ Runs `git clone` on a specified branch of a git repository
       </ctorArgs>
     </command>
 
-### GitPullCommand
-Runs `git pull` on a specified branch of a git repository
+### GitUpdateCommand
+Runs `git pull` to update a local target repo, followed by `git reset --hard` to undo any local merges that may have resulted from the preceding `git pull` call. For DevOps scenarios, calling GitUpdateCommand is more time-efficient than always using `git clone` for every deployment request.
 
 *Undo Behavior*: Not supported<br/>
 
 *Configuration TypeName*:<br/>
-**CommandCenter.Commands, CommandCenter.Commands.Git.GitPullCommand**
+**CommandCenter.Commands, CommandCenter.Commands.Git.GitUpdateCommand**
 
 *ctorArgs*:<br/>
 1. exe: local path to git.exe<br/>
