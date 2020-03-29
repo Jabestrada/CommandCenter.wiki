@@ -23,11 +23,67 @@ Below is the implementation of the ConditionalPauseCommand which is a good place
         }
 
         public override void Do() {
-            SendReport($"{ShortName} => User dialog displayed. Awaiting user input...", ReportType.Progress);
+            SendReport($"User dialog displayed. Awaiting user input...", ReportType.Progress);
             var userReply = MessageBox.Show(string.Join(Environment.NewLine, PromptTexts), "User Input Needed", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             DidCommandSucceed = userReply == DialogResult.Yes;
             var cmdResult = DidCommandSucceed ? "succeeded" : "failed";
-            SendReport($"{ShortName}=> Command {cmdResult} because user responded with {userReply}",
+            SendReport($"Command {cmdResult} because user responded with {userReply}",
                        DidCommandSucceed ? ReportType.DoneTaskWithSuccess : ReportType.DoneTaskWithFailure);
          }
+    }
+
+## Key Points
+**1.** ConditionalPauseCommand's constructor takes a variable number of parameters (params string[] linesOfText) which represent the lines of text that will be displayed to the user. The actual constructor values will be taken from the config file during Commands instantiation by the framework via Reflection:
+
+    <command>
+      <typeName>CommandCenter.Commands,  CommandCenter.Commands.WinForms.ConditionalPauseCommand</typeName>
+        <shortDescription>Conditional pause 1</shortDescription>
+        <ctorArgs>
+          <ctorArg name='line1' value='Please confirm that Web Server 1 is out of the load balancer.'/>
+          <ctorArg name='line2' value='Continue?' />
+      </ctorArgs>
+    </command>
+
+**2.** Since ConditionalPauseCommand does not have any permanent side effects on its host computer, it doesn't implement Undo and thus returns false in IsUndoable.
+
+**3.** ConditionalPauseCommand signals success by setting DidCommandSucceed to true if the user clicks on the Yes button during run-time. It's important to set DidCommandSucceed because it defaults to false, and the command execution chain will terminate when it encounters the first command to not succeed.
+
+**4.** ConditionalPauseCommand sends status reports to the framework using the inherited method SendReport. SendReport has a number of overloads but in its simplest form, it takes a message (type String) and a message type (enum type ReportType), which has the following values: 
+* Progress
+* DoneTaskWithSuccess 
+* DoneTaskWithFailure
+* UndoneTaskWithSuccess
+* UndoneTaskWithFailure
+* DoneCleanupWithSuccess
+* DoneCleanupWithFailure
+* DonePreflightWithSuccess
+* DonePreFlightWithFailure
+
+Use the appropriate ReportType depending on the state of your custom command when the report was sent. Aside from accurate end-user notification by the framework during run-time, the reporting framework can also be used to verify your unit tests by subscribing to the OnReportSent event of the command. Below is an actual unit test that illustrates this:
+
+[FileDeleteCommand.Tests.cs](https://github.com/Jabestrada/CommandCenter/blob/master/CommandCenter.Tests/CommandCenter.Commands.Tests/FileDeleteCommand.Tests.cs)
+
+    [TestMethod]
+    public void itShouldFailIfDeleteFails() {
+            var fileSysCommand = new MockFileSystemCommand();
+            var fakeFileSystem = new FakeFileSystem(fileSysCommand);
+            fileSysCommand.FileDeleteFunc = (filename) => {
+                throw new ApplicationException("Exception raised by MockFileSystemCommand during FileDelete");
+            };
+            var source = @"c:\dummysourcefile.txt";
+            fakeFileSystem.AddFiles(source);
+            var fileDeleteCommand = new FileDeleteCommand(@"c:\dummybackupdir", fileSysCommand, source);
+            var reports = new List<CommandReport>();
+            fileDeleteCommand.OnReportSent += (command, args) => {
+                reports.Add(new CommandReport {
+                    Reporter = command,
+                    Message = args.Message,
+                    ReportType = args.ReportType
+                });
+            };
+
+            fileDeleteCommand.Do();
+            Assert.IsFalse(fileDeleteCommand.DidCommandSucceed);
+            Assert.IsTrue(reports.Any(r => r.ReportType == ReportType.DoneTaskWithFailure &&
+                                           r.Reporter.Id == fileDeleteCommand.Id));
     }
