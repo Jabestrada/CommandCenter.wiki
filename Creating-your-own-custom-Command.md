@@ -33,7 +33,7 @@ Below is the implementation of the ConditionalPauseCommand which is a good place
     }
 
 ## Key Points
-**1.** ConditionalPauseCommand's constructor takes a variable number of parameters (params string[] linesOfText) which represent the lines of text that will be displayed to the user. The actual constructor values will be taken from the config file during Commands instantiation by the framework via Reflection:
+**1.  Constructor parameters** - ConditionalPauseCommand's constructor takes a variable number of parameters (params string[] linesOfText) which represent the lines of text that will be displayed to the user. The actual constructor values will be taken from the config file during Commands instantiation by the framework via Reflection:
 
     <command>
       <typeName>CommandCenter.Commands,  CommandCenter.Commands.WinForms.ConditionalPauseCommand</typeName>
@@ -44,11 +44,11 @@ Below is the implementation of the ConditionalPauseCommand which is a good place
       </ctorArgs>
     </command>
 
-**2.** Since ConditionalPauseCommand does not have any permanent side effects on its host computer, it doesn't implement Undo and thus returns false in IsUndoable.
+**2. Undo** - Since ConditionalPauseCommand does not have any permanent side effects on its host computer, it doesn't implement Undo and thus returns false in IsUndoable.
 
-**3.** ConditionalPauseCommand signals success by setting DidCommandSucceed to true if the user clicks on the Yes button during run-time. It's important to set DidCommandSucceed because it defaults to false, and the command execution chain will terminate when it encounters the first command to not succeed.
+**3. DidCommandSucceed** - ConditionalPauseCommand signals success by setting DidCommandSucceed to true if the user clicks on the Yes button during run-time. It's important to set DidCommandSucceed because it defaults to false, and the command execution chain will terminate when it encounters the first command to not succeed.
 
-**4.** ConditionalPauseCommand sends status reports to the framework using the inherited method SendReport. SendReport has a number of overloads but in its simplest form, it takes a message (type String) and a message type (enum type ReportType), which has the following values: 
+**4. Status reporting** - ConditionalPauseCommand sends status reports to the framework using the inherited method SendReport. SendReport has a number of overloads but in its simplest form, it takes a message (type String) and a message type (enum type ReportType), which has the following values: 
 * Progress
 * DoneTaskWithSuccess 
 * DoneTaskWithFailure
