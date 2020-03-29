@@ -59,7 +59,7 @@ Below is the implementation of the ConditionalPauseCommand which is a good place
 * DonePreflightWithSuccess
 * DonePreFlightWithFailure
 
-Use the appropriate ReportType depending on the state of your custom command when the report was sent. Aside from accurate end-user notification by the framework during run-time, the reporting framework can also be used to verify your unit tests by subscribing to the OnReportSent event of the command. Below is an actual unit test that illustrates this:
+Use the appropriate ReportType depending on the state of your custom command when the report was sent. The framework uses the sent reports for accurate end-user notification during run-time, but you can also use the reporting framework to verify your unit tests by subscribing to the OnReportSent event of the command. Below is an actual unit test that illustrates this:
 
 [FileDeleteCommand.Tests.cs](https://github.com/Jabestrada/CommandCenter/blob/master/CommandCenter.Tests/CommandCenter.Commands.Tests/FileDeleteCommand.Tests.cs)
 
