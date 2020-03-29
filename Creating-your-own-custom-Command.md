@@ -97,7 +97,7 @@ Use the appropriate ReportType depending on the state of your custom command whe
 
 
 # Full BaseCommand Pseudo-Implementation
-Below is the pseudo-implementation of a hypothetical command named SeedDatabaseCommand, which implements the full interface exposed by BaseCommand:
+Below is the pseudo-implementation of a hypothetical command named SeedDatabaseCommand, which implements the full interface exposed by BaseCommand (Do, Undo, Cleanup and PreFlightCheck):
 
     using CommandCenter.Infrastructure;
     using CommandCenter.Infrastructure.Orchestration;
@@ -105,11 +105,12 @@ Below is the pseudo-implementation of a hypothetical command named SeedDatabaseC
 
     namespace CommandCenter.Commands {
         public class SeedDatabaseCommand : BaseCommand {
+           private readonly string _connString;
+           private readonly string _databaseName;
+
            public override bool IsUndoable => true;
            public override bool HasPreFlightCheck => true;
 
-           private readonly string _connString;
-           private readonly string _databaseName;
            public SeedDatabaseCommand(string connectionString) {
                _connString = connectionString;
                _databaseName = parseDatabaseName(connectionString);
