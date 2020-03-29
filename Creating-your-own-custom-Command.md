@@ -14,7 +14,12 @@ If you need to create your own custom command, inheriting from **CommandCenter.I
 # Simple BaseCommand Implementation
 
 Below is the implementation of one of the simplest commands ConditionalPauseCommand, which is a good place to start learning how to create custom commands:
-
+    
+    using CommandCenter.Infrastructure;
+    using CommandCenter.Infrastructure.Orchestration;
+    using System;
+    using System.Windows.Forms;
+    
     public class ConditionalPauseCommand : BaseCommand {
         public string[] PromptTexts { get; protected set; }
         public override bool IsUndoable => false;
@@ -46,9 +51,11 @@ Below is the implementation of one of the simplest commands ConditionalPauseComm
 
 **2. Undo** - Since ConditionalPauseCommand does not have any permanent side effects on its host computer, it doesn't implement Undo and thus returns false in IsUndoable.
 
-**3. DidCommandSucceed** - ConditionalPauseCommand signals success by setting DidCommandSucceed to true if the user clicks on the Yes button during run-time. It's important to set DidCommandSucceed because it defaults to false, and the command execution chain will terminate when it encounters the first command to not succeed.
+**3. Preflight** - ConditionalPauseCommand does not have external dependencies that needs to be checked, so it omitted implementing Preflight, which is off by default.
 
-**4. Status reporting** - ConditionalPauseCommand sends status reports to the framework using the inherited method SendReport. SendReport has a number of overloads but in its simplest form, it takes a message (type String) and a message type (enum type ReportType), which has the following values: 
+**4. DidCommandSucceed** - ConditionalPauseCommand signals success by setting DidCommandSucceed to true if the user clicks on the Yes button during run-time. It's important to set DidCommandSucceed because it defaults to false, and the command execution chain will terminate when it encounters the first command to not succeed.
+
+**5. Status reporting** - ConditionalPauseCommand sends status reports to the framework using the inherited method SendReport. SendReport has a number of overloads but in its simplest form, it takes a message (type String) and a message type (enum type ReportType), which has the following values: 
 * Progress
 * DoneTaskWithSuccess 
 * DoneTaskWithFailure
@@ -89,5 +96,75 @@ Use the appropriate ReportType depending on the state of your custom command whe
     }
 
 
+# Full BaseCommand Pseudo-Implementation
+Below is the pseudo-implementation of a hypothetical command named SeedDatabaseCommand, which implements the full interface exposed by BaseCommand:
 
+    using CommandCenter.Infrastructure;
+    using CommandCenter.Infrastructure.Orchestration;
+    using System;
 
+    namespace CommandCenter.Commands {
+        public class SeedDatabaseCommand : BaseCommand {
+           public override bool IsUndoable => true;
+           public override bool HasPreFlightCheck => true;
+
+           private readonly string _connString;
+           private readonly string _databaseName;
+           public SeedDatabaseCommand(string connectionString) {
+               _connString = connectionString;
+               _databaseName = parseDatabaseName(connectionString);
+           }
+
+           public override void Do() {
+              try {
+                SendReport($"Opening database {_databaseName} ...", ReportType.Progress);
+                openDatabase();
+                SendReport($"Backing up database {_databaseName} ...", ReportType.Progress);
+                backupDatabase();
+                SendReport($"Seeding database {_databaseName} ...", ReportType.Progress);
+                seedDatabase();
+                SendReport($"Database-seeding of {_databaseName} successful", ReportType.DoneTaskWithSuccess);
+                DidCommandSucceed = true;
+              }
+              catch (Exception exc) {
+                SendReport($"Database-seeding of {_databaseName} FAILED: {exc.Message}", ReportType.DoneTaskWithFailure);
+                DidCommandSucceed = false;
+              }
+            }
+
+            public override bool PreFlightCheck() {
+               try {
+                 SendReport($"Checking database connection to {_databaseName} ...", ReportType.Progress);
+                 checkDbConnection();
+                 SendReport($"Successfully connected to {_databaseName}", ReportType.DonePreflightWithSuccess);
+                 return true;
+               }
+               catch (Exception exc) {
+                 SendReport($"Failed to connect to {_databaseName}: {exc.Message}", ReportType.DonePreFlightWithFailure);
+                 return false;
+               }
+             }
+
+             public override void Undo() {
+                try {
+                  SendReport($"Undoing by restoring backup of {_databaseName} ...", ReportType.Progress);
+                  restoreDatabaseFromBackup();
+                  SendReport($"Successfully restored backup of {_databaseName}", ReportType.UndoneTaskWithSuccess);
+                }
+                catch (Exception exc) {
+                   SendReport($"Failed to restore backup of {_databaseName}: {exc.Message}", ReportType.UndoneTaskWithFailure);
+                }
+              }
+
+              public override void Cleanup() {
+                 try {
+                   SendReport($"Cleaning up by deleting backup of {_databaseName} ...", ReportType.Progress);
+                   deleteDatabaseBackup();
+                   SendReport($"Successfully deleted backup of {_databaseName}", ReportType.DoneCleanupWithSuccess);
+                 }
+                 catch (Exception exc) {
+                   SendReport($"Failed to delete backup of {_databaseName}: {exc.Message}", ReportType.DoneCleanupWithFailure);
+                 }
+              }
+       }
+    }
