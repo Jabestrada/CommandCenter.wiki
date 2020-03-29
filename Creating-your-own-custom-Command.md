@@ -160,7 +160,7 @@ Below is the pseudo-code of a hypothetical command named SeedDatabaseCommand, wh
               public override void Cleanup() {
                  try {
                    SendReport($"Cleaning up by deleting backup of {_databaseName} ...", ReportType.Progress);
-                   deleteDatabaseBackup();
+                   deleteOrArchiveOrWhateverDatabaseBackup();
                    SendReport($"Successfully deleted backup of {_databaseName}", ReportType.DoneCleanupWithSuccess);
                  }
                  catch (Exception exc) {
