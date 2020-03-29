@@ -8,4 +8,4 @@ After having a feel of how things work, you might want to start using the comman
 
 If you need a command that isn't available OOB, you can [create your own Command](https://github.com/Jabestrada/CommandCenter/wiki/Creating-your-own-custom-Command).
 
-Finally, if you need a different front-end to run commands, or simply find this repo's [Windows Forms UI](https://github.com/Jabestrada/CommandCenter/tree/master/CommandCenter.UI.WinForms) lacking for your needs, you can [build your own front-end](https://github.com/Jabestrada/CommandCenter/wiki/Building-Your-Own-Front-End).
+Finally, if you need a different front-end to run commands, or simply find this repo's [Windows Forms UI](https://github.com/Jabestrada/CommandCenter/tree/master/CommandCenter.UI.WinForms) lacking for your needs, you can easily [build your own front-end](https://github.com/Jabestrada/CommandCenter/wiki/Building-Your-Own-Front-End) on top of the framework.
