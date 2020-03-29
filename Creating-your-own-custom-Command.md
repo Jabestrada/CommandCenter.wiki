@@ -97,7 +97,7 @@ Use the appropriate ReportType depending on the state of your custom command whe
 
 
 # Full BaseCommand Pseudo-Implementation
-Below is the pseudo-implementation of a hypothetical command named SeedDatabaseCommand, which implements the full interface exposed by BaseCommand (Do, Undo, Cleanup and PreFlightCheck):
+Below is the pseudo-code of a hypothetical command named SeedDatabaseCommand, which implements the full interface exposed by BaseCommand (Do, Undo, Cleanup and PreFlightCheck):
 
     using CommandCenter.Infrastructure;
     using CommandCenter.Infrastructure.Orchestration;
