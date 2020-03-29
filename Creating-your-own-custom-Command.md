@@ -11,9 +11,9 @@ If you need to create your own custom command, inheriting from **CommandCenter.I
 * **bool PreFlightCheck()** - contains the pre-flight implementation of a command. For instance, the FileCopyCommand fails its pre-flight check if the source file doesn't exist; it doesn't mean it will actually fail when run because a preceding command might be responsible for creating the source file in its expected location. A command's PreFlightCheck is called only if its HasPreFlightCheck property is set to true. To signify success, implementers are encouraged not just to return true but to return the output of the inherited method DefaultPreflightCheckSuccess() for consistency with other commands.
 * **bool DidCommandSucceed** - a command signals success or failure by setting the DidCommandSucceed property accordingly. If a command signals failure, succeeding commands in the chain are not run, and commands that had been started will have their Undo() implementations called in FIFO basis.
 
-# BaseCommand Implementation Sample
+# Simple BaseCommand Implementation
 
-Below is the implementation of the ConditionalPauseCommand which is a good place to start learning how to create your own commands:
+Below is the implementation of one of the simplest commands ConditionalPauseCommand, which is a good place to start learning how to create custom commands:
 
     public class ConditionalPauseCommand : BaseCommand {
         public string[] PromptTexts { get; protected set; }
