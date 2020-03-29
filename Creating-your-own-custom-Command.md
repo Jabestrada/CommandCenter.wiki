@@ -87,3 +87,7 @@ Use the appropriate ReportType depending on the state of your custom command whe
             Assert.IsTrue(reports.Any(r => r.ReportType == ReportType.DoneTaskWithFailure &&
                                            r.Reporter.Id == fileDeleteCommand.Id));
     }
+
+
+
+
