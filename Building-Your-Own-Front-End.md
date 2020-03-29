@@ -1,4 +1,4 @@
-While this repo comes with a [Windows Forms UI](https://github.com/Jabestrada/CommandCenter/tree/master/CommandCenter.UI.WinForms) for running commands, you might have specific needs that warrant another type of UI, like a console or Web app. By design, the framework was built with the required extensibility to allow you to do so fairly easily.
+While this repo comes with a [Windows Forms UI](https://github.com/Jabestrada/CommandCenter/tree/master/CommandCenter.UI.WinForms) for running commands, you might have specific needs that warrant another type of front-end, like a console or Web app. By design, the framework was built with the required extensibility to allow you to do so fairly easily.
 
 # CommandCenter.Infrastructure
 The following types that you'll need to build your own command-runner UI are located in the project [CommandCenter.Infrastructure](https://github.com/Jabestrada/CommandCenter/tree/master/CommandCenter.Infrastructure):
@@ -6,8 +6,8 @@ The following types that you'll need to build your own command-runner UI are loc
 * [CommandsBuilder](https://github.com/Jabestrada/CommandCenter/blob/master/CommandCenter.Infrastructure/Factory/CommandsBuilder.cs) - accepts and uses [CommandConfiguration](https://github.com/Jabestrada/CommandCenter/blob/master/CommandCenter.Infrastructure/Configuration/CommandConfiguration.cs) objects to build [BaseCommand](https://github.com/Jabestrada/CommandCenter/blob/master/CommandCenter.Infrastructure/BaseCommand.cs) instances that are ready for execution; also responsible for expanding any configured tokens in the command definition file.
 * [CommandsRunner](https://github.com/Jabestrada/CommandCenter/blob/master/CommandCenter.Infrastructure/Orchestration/CommandsRunner.cs) - accepts a list of [BaseCommand](https://github.com/Jabestrada/CommandCenter/blob/master/CommandCenter.Infrastructure/BaseCommand.cs) instances and is responsible for orchestrating the commands. 
 
-# UI Process Flow
-The UI process flow can be summed as follows:
+# Process Flow
+The process flow can be summed as follows:
 1. Load the XML command definition file and pass root node to CommandsConfigurationXmlSource constructor.
 2. Call CommandsConfigurationXmlSource.GetCommandConfigurations and pass output to CommandsBuilder constructor along with the list of configuration tokens.
 3. At this point, your application requirements will dictate what to do next. If you wish to display the commands in an interactive interface, call CommandsBuilder.GetTokenizedConfiguration to get a list of tokenized CommandConfiguration instances and render accordingly. In this repo's [Windows Forms UI](https://github.com/Jabestrada/CommandCenter/tree/master/CommandCenter.UI.WinForms), the CommandConfiguration list is rendered in a TreeView control with checkboxes so that that user can select which commands will get executed. If your requirements don't need user interaction at all (such as an automated Console app), then you may proceed with command execution (described next).
