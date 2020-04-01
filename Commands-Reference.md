@@ -14,6 +14,8 @@ The following are the available out-of-the-box commands listed by category.
 
 [Git Commands](https://github.com/Jabestrada/CommandCenter/wiki/Git-Commands)
 
+[NuGet Commands](https://github.com/Jabestrada/CommandCenter/wiki/NuGet-Commands)
+
 [User Interaction Commands](https://github.com/Jabestrada/CommandCenter/wiki/User-Interaction-Commands)
 
 
