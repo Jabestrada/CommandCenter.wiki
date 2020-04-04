@@ -4,15 +4,15 @@
 
 [FileDeleteCommand](#FileDeleteCommand)
 
+[MultiFileRenameWithPatternCommand](#MultiFileRenameWithPatternCommand)
+
+[RenameFilesInDirectoryWithPatternCommand](#RenameFilesInDirectoryWithPatternCommand)
+
 [DirectoryDeleteCommand](#DirectoryDeleteCommand)
 
 [DirectoryDeleteContentsOnlyCommand](#DirectoryDeleteContentsOnlyCommand)
 
 [DirectoryCopyContentsCommand](#DirectoryCopyContentsCommand)
-
-[MultiFileRenameWithPatternCommand](#MultiFileRenameWithPatternCommand)
-
-[RenameFilesInDirectoryWithPatternCommand](#RenameFilesInDirectoryWithPatternCommand)
 
 [OpenExplorerCommand](#OpenExplorerCommand)
 
@@ -71,6 +71,63 @@ Deletes a file.  Command will succeed even if source file does not exist.
       <ctorArgs>
         <ctorArg name='source' value='C:\MyOldApp.zip' />
         <ctorArg name='backupDir' value='C:\MyTempFolder' />
+      </ctorArgs>
+    </command>
+
+[back to top](#commands-in-this-page)
+
+### MultiFileRenameWithPatternCommand
+Renames one or more files using a naming pattern. Command will fail if any of the source files do not exist.
+
+*Undo Behavior*: Will restore original names of renamed file(s)<br/>
+
+*Configuration TypeName*:<br/>
+**CommandCenter.Commands, CommandCenter.Commands.FileSystem.MultiFileRenameWithPatternCommand**
+
+*ctorArgs*:<br/>
+1. pattern: naming pattern to use during the rename. The following tokens are supported:
+* [n] - filename without the extension
+* [e] - filename extension including the dot
+* [d:*format*] - date pattern where *format* is the same set of format strings supported by .NET Framework's DateTime.ToString(*format*)<br/>
+2. sourceFile: source file to rename; more than one source file can be specified by adding as many sourceFile entries as required as long as the name attribute values are unique, per standard XML rules.<br/><br/>
+
+
+*Sample Config Entry*<br/>
+
+    <command>
+      <typeName>CommandCenter.Commands, CommandCenter.Commands.FileSystem.MultiFileRenameWithPatternCommand</typeName>
+      <shortDescription>Rename log files</shortDescription>
+      <ctorArgs>
+        <ctorArg name='pattern' value='prod-logs-[n]-[d:yyyyMMdd]-[d:hhmm][e]' />
+        <ctorArg name='sourceFile1' value='C:\Logs\App1\info.log' />
+        <ctorArg name='sourceFile2' value='C:\Logs\App2\info.log' />
+      </ctorArgs>
+    </command>
+
+[back to top](#commands-in-this-page)
+
+### RenameFilesInDirectoryWithPatternCommand
+Renames files within one or more directories using a naming pattern. Command will fail if any of the source directories do not exist but will succeed even if none of the source directories contain any files. Command is not recursive, i.e., it won't process files under sub-directories of source folder(s).
+
+*Undo Behavior*: Will restore original names of renamed file(s)<br/>
+
+*Configuration TypeName*:<br/>
+**CommandCenter.Commands, CommandCenter.Commands.FileSystem.RenameFilesInDirectoryWithPatternCommand**
+
+*ctorArgs*:<br/>
+1. pattern: same pattern supported by MultiFileRenameWithPatternCommand<br/>
+2. sourceFolder: source folder containing files to rename; more than one source folder can be specified by adding as many sourceFolder entries as required as long as the name attribute values are unique, per standard XML rules.<br/><br/>
+
+
+*Sample Config Entry*<br/>
+
+    <command>
+      <typeName>CommandCenter.Commands, CommandCenter.Commands.FileSystem.RenameFilesInDirectoryWithPatternCommand</typeName>
+      <shortDescription>Rename log files</shortDescription>
+      <ctorArgs>
+        <ctorArg name='pattern' value='prod-logs-[n]-[d:yyyyMMdd]-[d:hhmm][e]' />
+        <ctorArg name='sourceFolder1' value='C:\Logs\App1' />
+        <ctorArg name='sourceFolder2' value='C:\Logs\App2' />
       </ctorArgs>
     </command>
 
@@ -149,63 +206,6 @@ Copies a directory's contents (files and sub-directories) recursively to a targe
       <ctorArgs>
         <ctorArg name='sourceDirectory' value='C:\MyStagingDirectory\App1' />
         <ctorArg name='targetDirectory' value='C:\MyLiveDirectory\App1' />
-      </ctorArgs>
-    </command>
-
-[back to top](#commands-in-this-page)
-
-### MultiFileRenameWithPatternCommand
-Renames one or more files using a naming pattern. Command will fail if any of the source files do not exist.
-
-*Undo Behavior*: Will restore original names of renamed file(s)<br/>
-
-*Configuration TypeName*:<br/>
-**CommandCenter.Commands, CommandCenter.Commands.FileSystem.MultiFileRenameWithPatternCommand**
-
-*ctorArgs*:<br/>
-1. pattern: naming pattern to use during the rename. The following tokens are supported:
-* [n] - filename without the extension
-* [e] - filename extension including the dot
-* [d:*format*] - date pattern where *format* is the same set of format strings supported by .NET Framework's DateTime.ToString(*format*)<br/>
-2. sourceFile: source file to rename; more than one source file can be specified by adding as many sourceFile entries as required as long as the name attribute values are unique, per standard XML rules.<br/><br/>
-
-
-*Sample Config Entry*<br/>
-
-    <command>
-      <typeName>CommandCenter.Commands, CommandCenter.Commands.FileSystem.MultiFileRenameWithPatternCommand</typeName>
-      <shortDescription>Rename log files</shortDescription>
-      <ctorArgs>
-        <ctorArg name='pattern' value='prod-logs-[n]-[d:yyyyMMdd]-[d:hhmm][e]' />
-        <ctorArg name='sourceFile1' value='C:\Logs\App1\info.log' />
-        <ctorArg name='sourceFile2' value='C:\Logs\App2\info.log' />
-      </ctorArgs>
-    </command>
-
-[back to top](#commands-in-this-page)
-
-### RenameFilesInDirectoryWithPatternCommand
-Renames files within one or more directories using a naming pattern. Command will fail if any of the source directories do not exist but will succeed even if none of the source directories contain any files. Command is not recursive, i.e., it won't process files under sub-directories of source folder(s).
-
-*Undo Behavior*: Will restore original names of renamed file(s)<br/>
-
-*Configuration TypeName*:<br/>
-**CommandCenter.Commands, CommandCenter.Commands.FileSystem.RenameFilesInDirectoryWithPatternCommand**
-
-*ctorArgs*:<br/>
-1. pattern: same pattern supported by MultiFileRenameWithPatternCommand<br/>
-2. sourceFolder: source folder containing files to rename; more than one source folder can be specified by adding as many sourceFolder entries as required as long as the name attribute values are unique, per standard XML rules.<br/><br/>
-
-
-*Sample Config Entry*<br/>
-
-    <command>
-      <typeName>CommandCenter.Commands, CommandCenter.Commands.FileSystem.RenameFilesInDirectoryWithPatternCommand</typeName>
-      <shortDescription>Rename log files</shortDescription>
-      <ctorArgs>
-        <ctorArg name='pattern' value='prod-logs-[n]-[d:yyyyMMdd]-[d:hhmm][e]' />
-        <ctorArg name='sourceFolder1' value='C:\Logs\App1' />
-        <ctorArg name='sourceFolder2' value='C:\Logs\App2' />
       </ctorArgs>
     </command>
 
