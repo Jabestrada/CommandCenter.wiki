@@ -1,14 +1,16 @@
+### Commands in this page
+
 [FileCopyCommand](#FileCopyCommand)
 
 [FileDeleteCommand](#FileDeleteCommand)
 
 [DirectoryDeleteCommand](#DirectoryDeleteCommand)
 
-[DirectoryDeleteContentsOnlyCommand](#DirectoryDeleteContentsOnly)
+[DirectoryDeleteContentsOnlyCommand](#DirectoryDeleteContentsOnlyCommand)
 
 [DirectoryCopyContentsCommand](#DirectoryCopyContentsCommand)
 
-[MultipleFileRenameWithPatternCommand](#MultipleFileRenameWithPatternCommand)
+[MultiFileRenameWithPatternCommand](#MultiFileRenameWithPatternCommand)
 
 [RenameFilesInDirectoryWithPatternCommand](#RenameFilesInDirectoryWithPatternCommand)
 
@@ -16,7 +18,7 @@
 
 ***
 
-
+[back to top](#commands-in-this-page)
 ### FileCopyCommand
 Copies one or more source files to their respective targets. Command will fail if target file already exists.
 
@@ -48,6 +50,8 @@ Multiple source-target file pairs can be specified in the config file, as shown 
 
 Each source entry must be paired with a target entry; otherwise, the framework will raise an exception during Command construction.
 
+[back to top](#commands-in-this-page)
+
 ### FileDeleteCommand
 Deletes a file.  Command will succeed even if source file does not exist.
 
@@ -70,6 +74,7 @@ Deletes a file.  Command will succeed even if source file does not exist.
       </ctorArgs>
     </command>
 
+[back to top](#commands-in-this-page)
 
 ### DirectoryDeleteCommand
 Deletes a directory and its contents (files and sub-directories) recursively.  Command will succeed even if source directory does not exist.
@@ -94,6 +99,7 @@ Deletes a directory and its contents (files and sub-directories) recursively.  C
       </ctorArgs>
     </command>
 
+[back to top](#commands-in-this-page)
 
 ### DirectoryDeleteContentsOnlyCommand
 Recursively deletes the contents (files and sub-directories) of one or more directories, leaving the directories themselves intact.
@@ -121,6 +127,8 @@ One can specify multiple directories by adding as many directories to delete, as
       </ctorArgs>
     </command>
 
+[back to top](#commands-in-this-page)
+
 ### DirectoryCopyContentsCommand
 Copies a directory's contents (files and sub-directories) recursively to a target directory. Command will fail if any of the target files or folders already exist.
 
@@ -143,6 +151,8 @@ Copies a directory's contents (files and sub-directories) recursively to a targe
         <ctorArg name='targetDirectory' value='C:\MyLiveDirectory\App1' />
       </ctorArgs>
     </command>
+
+[back to top](#commands-in-this-page)
 
 ### MultiFileRenameWithPatternCommand
 Renames one or more files using a naming pattern. Command will fail if any of the source files do not exist.
@@ -172,6 +182,8 @@ Renames one or more files using a naming pattern. Command will fail if any of th
       </ctorArgs>
     </command>
 
+[back to top](#commands-in-this-page)
+
 ### RenameFilesInDirectoryWithPatternCommand
 Renames files within one or more directories using a naming pattern. Command will fail if any of the source directories do not exist but will succeed even if none of the source directories contain any files. Command is not recursive, i.e., it won't process files under sub-directories of source folder(s).
 
@@ -197,6 +209,8 @@ Renames files within one or more directories using a naming pattern. Command wil
       </ctorArgs>
     </command>
 
+[back to top](#commands-in-this-page)
+
 ### OpenExplorerCommand
 Opens one or more specified folders in Windows Explorer.
 
@@ -220,3 +234,5 @@ One can open multiple windows by specifying as many entries as shown below:
         <ctorArg name='folder2' value='C:\MyApp2' />
       </ctorArgs>
     </command>
+
+[back to top](#commands-in-this-page)
