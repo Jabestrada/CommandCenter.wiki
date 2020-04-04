@@ -1,3 +1,11 @@
+### Commands in this page
+
+[GitCloneCommand](#GitCloneCommand)
+
+[GitUpdateCommand](#GitUpdateCommand)
+
+***
+
 ### GitCloneCommand
 Runs `git clone` on a specified branch of a git repository
 
@@ -24,7 +32,7 @@ Runs `git clone` on a specified branch of a git repository
         <ctorArg name='cloneTo' value='C:\MyApps\MyGitApp' />
       </ctorArgs>
     </command>
-
+[back to top](#commands-in-this-page)
 ### GitUpdateCommand
 Runs `git pull` to update a local target repo, followed by `git reset --hard` to undo any local merges that may have resulted from the preceding `git pull` call. For DevOps scenarios, calling GitUpdateCommand is more time-efficient than always using `git clone` for every deployment request.
 
@@ -51,3 +59,4 @@ Runs `git pull` to update a local target repo, followed by `git reset --hard` to
         <ctorArg name='branch' value='master' />
       </ctorArgs>
     </command>
+[back to top](#commands-in-this-page)
