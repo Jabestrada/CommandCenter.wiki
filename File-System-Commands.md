@@ -1,3 +1,22 @@
+[FileCopyCommand](#FileCopyCommand)
+
+[FileDeleteCommand](#FileDeleteCommand)
+
+[DirectoryDeleteCommand](#DirectoryDeleteCommand)
+
+[DirectoryDeleteContentsOnlyCommand](#DirectoryDeleteContentsOnly)
+
+[DirectoryCopyContentsCommand](#DirectoryCopyContentsCommand)
+
+[MultipleFileRenameWithPatternCommand](#MultipleFileRenameWithPatternCommand)
+
+[RenameFilesInDirectoryWithPatternCommand](#RenameFilesInDirectoryWithPatternCommand)
+
+[OpenExplorerCommand](#OpenExplorerCommand)
+
+***
+
+
 ### FileCopyCommand
 Copies one or more source files to their respective targets. Command will fail if target file already exists.
 
