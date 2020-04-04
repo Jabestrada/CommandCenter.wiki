@@ -18,6 +18,8 @@ While CommandsRunner has a Cancel method, its Run method is synchronous. To supp
 # Console App Client Pseudo-code
 Below is pseudo-code for a Console app that fleshes out the process flow described above:
 
+    // Add reference to assembly CommandCenter.Infrastructure.dll
+
     using CommandCenter.Infrastructure;
     using CommandCenter.Infrastructure.Configuration;
     using CommandCenter.Infrastructure.Factory;
