@@ -1,3 +1,12 @@
+### Commands in this page
+
+[IisAppPoolStartCommand](#IisAppPoolStartCommand)
+
+[IisAppPoolStopCommand](#IisAppPoolStopCommand)
+
+
+***
+
 ### IisAppPoolStartCommand
 Starts an IIS application pool
 
@@ -20,7 +29,7 @@ Starts an IIS application pool
         <ctorArg name='appPoolName' value='MyAppPool' />
       </ctorArgs>
     </command>
-
+[back to top](#commands-in-this-page)
 ### IisAppPoolStopCommand
 Stops an IIS application pool
 
@@ -43,3 +52,5 @@ Stops an IIS application pool
         <ctorArg name='appPoolName' value='MyAppPool' />
       </ctorArgs>
     </command>
+
+[back to top](#commands-in-this-page)
