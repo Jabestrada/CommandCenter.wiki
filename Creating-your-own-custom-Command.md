@@ -1,7 +1,7 @@
 Before you attempt to write your own Command implementation, make sure you've read the [walkthrough](https://github.com/Jabestrada/CommandCenter/blob/master/Documentation/Walkthrough.pdf), and have skimmed through the [Commands Reference](https://github.com/Jabestrada/CommandCenter/wiki/Commands-Reference).
 
 # BaseCommand Basics
-If you need to create your own custom command, inheriting from **CommandCenter.Infrastructure.BaseCommand** (located in CommandCenter.Infrastructure assembly) is the direct option. Its intuitive interface needs minimal explanation:
+If you need to create your own custom command, inheriting from **CommandCenter.Infrastructure.BaseCommand** (located in **CommandCenter.Infrastructure.dll** assembly) is the direct option. Its intuitive interface needs minimal explanation:
 * **void Do()** - should contain the logic of what the command is supposed to accomplish.
 * **bool DidCommandSucceed** - determines whether the command succeeded or not. The framework inspects this property to determine the final status of the command. It is the responsibility of the implementer to assign the appropriate value to this property. Since the default value is false, the command is deemed failed unless the implementing code tells otherwise.
 * **bool IsUndoable** - determines whether a command is capable of undoing/rolling back its actions; if IsUndoable is set to false, Undo() is not called even when Undo() contains implementation code.
@@ -15,6 +15,8 @@ If you need to create your own custom command, inheriting from **CommandCenter.I
 
 Below is the implementation of one of the simplest commands ConditionalPauseCommand, which is a good place to start learning how to create custom commands:
     
+    // Add reference to assembly CommandCenter.Infrastructure.dll
+
     using CommandCenter.Infrastructure;
     using CommandCenter.Infrastructure.Orchestration;
     using System;
