@@ -1,3 +1,12 @@
+### Commands in this page
+
+[MsCleanRebuildCommand](#MsCleanRebuildCommand)
+
+[MsPublishWebAppCommand](#MsPublishWebAppCommand)
+
+
+***
+
 ### MsCleanRebuildCommand
 Cleans and rebuilds a target solution using specified build configuration
 
@@ -22,7 +31,7 @@ Cleans and rebuilds a target solution using specified build configuration
         <ctorArg name='configuration' value='Release' />
       </ctorArgs>
     </command>
-
+[back to top](#commands-in-this-page)
 ### MsPublishWebAppCommand
 Publishes a web project using a specified build configuration and publishing profile. Under the hood, target web project is cleaned and rebuilt prior to publish.
 
@@ -49,3 +58,5 @@ Publishes a web project using a specified build configuration and publishing pro
         <ctorArg name='publishProfile' value='FolderProfile.xml' />
       </ctorArgs>
     </command>
+
+[back to top](#commands-in-this-page)
